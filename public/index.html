@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Redis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>Mini Redis Dashboard</h1>
+        </header>
+
+        <div class="grid-container">
+            <!-- About Card -->
+            <div class="card info-card">
+                <div class="card-header">
+                    <div class="user-info">
+                        <h2>What is Mini Redis?</h2>
+                        <p class="subtitle">A lightweight Redis clone in Node.js</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>Mini Redis is a simplified in-memory key-value store supporting the RESP protocol. It's built for educational purposes to demonstrate TCP networking and protocol parsing.</p>
+                    
+                    <div class="usage-list">
+                        <div class="usage-item">
+                            <span class="dot javascript"></span>
+                            <span class="label">SET key value</span>
+                            <span class="pct">Writes Data</span>
+                        </div>
+                        <div class="usage-item">
+                            <span class="dot html"></span>
+                            <span class="label">GET key</span>
+                            <span class="pct">Reads Data</span>
+                        </div>
+                        <div class="usage-item">
+                            <span class="dot typescript"></span>
+                            <span class="label">DEL key</span>
+                            <span class="pct">Deletes Data</span>
+                        </div>
+                        <div class="usage-item">
+                            <span class="dot ruby"></span>
+                            <span class="label">PING</span>
+                            <span class="pct">Check Health</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Card -->
+            <div class="card stats-card">
+                <div class="card-header">
+                    <h2>Statistics</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stat-big">
+                        <span id="cmd-count" class="stat-value">0</span>
+                        <span class="stat-label">Commits (Commands)</span>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-item">
+                            <span class="dot additions"></span>
+                            <span class="label">Uptime</span>
+                            <span id="uptime-val" class="value">0s</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="dot deletions"></span>
+                            <span class="label">Keys</span>
+                            <span id="keys-val" class="value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="dot changed"></span>
+                            <span class="label">Memory</span>
+                            <span id="mem-val" class="value">0 MB</span>
+                        </div>
+                    </div>
+                     <div class="progress-bar-container">
+                        <div class="progress-bar"></div>
+                     </div>
+                </div>
+            </div>
+
+            <!-- Console Card -->
+            <div class="card console-card">
+                <div class="card-header">
+                    <h2>Interactive Console</h2>
+                    <div class="status-badge">
+                        <span class="status-dot"></span> Live
+                    </div>
+                </div>
+                <div class="card-body no-padding">
+                    <div id="output" class="console-output">
+                        <div class="log-line system">Welcome to Mini Redis Web Console.</div>
+                        <div class="log-line system">Type 'HELP' for a list of commands.</div>
+                    </div>
+                    <div class="input-area">
+                        <span class="prompt">redis&gt;</span>
+                        <input type="text" id="command-input" placeholder="Type a command (e.g., SET hello world)..." autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Mini Redis &copy; 2026. Built with Node.js & Vanilla JS.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
